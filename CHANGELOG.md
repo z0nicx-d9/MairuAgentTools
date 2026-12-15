@@ -19,5 +19,11 @@ All notable changes to this project are documented here. The format follows
 - Thai and English; light, dark and automatic themes; Navy and Graphite colours.
 - Local test page with made-up sample data, and the agent protocol in
   `docs/AGENT_PROTOCOL.md`.
+- A feature tour in the README: seven clips, one per feature.
+
+### Fixed
+
+- On phones, run and Plan card titles get the full width instead of a column
+  a few letters wide.
 
 [Unreleased]: https://github.com/z0nicx-d9/MairuAgentTools/commits/main

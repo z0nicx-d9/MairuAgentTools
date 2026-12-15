@@ -17,6 +17,7 @@ across your devices, or as a plain page in any browser.
 **Contents:**
 [Prerequisites](#prerequisites) ·
 [Features](#features) ·
+[Feature tour](#feature-tour) ·
 [Run locally](#run-locally) ·
 [Deploy to Claude Artifacts](#deploy-to-claude-artifacts) ·
 [Connect your agents](#connect-your-agents) ·
@@ -54,6 +55,63 @@ across your devices, or as a plain page in any browser.
 - **Pictures on tasks.** Attach screenshots or sketches to a card; they show as thumbnails.
 - **Made for both screens.** Works on phones from 360 px wide, in Thai and English, with light, dark and automatic themes and a choice of two colour sets.
 - **No build tools, no dependencies.** Plain HTML, CSS and JavaScript, joined into one file by a short shell script.
+
+<p align="right"><a href="#top">back to top ↑</a></p>
+
+<a id="feature-tour"></a>
+
+## Feature tour
+
+Each clip is the local test page with its made-up sample data, recorded headless; the cursor is drawn in.
+
+**Tasks.** Type a task with a `#tag` and a day, drag a card to another column, tick one done, switch to the list.
+
+<p align="center">
+  <img src="docs/tour-tasks.gif" alt="A task 'Write the v0.4 changelog #docs Friday' is typed and added to the Todo column as This week; the 'Clean up unused feature flags' card is dragged into In progress; 'Write the release notes' is ticked and struck through; the view switches to List and back to Board" width="760">
+  <br><sub>Add, tag, move and finish tasks.</sub>
+</p>
+
+**Send to agent.** Pick the project, add instructions, choose the model and effort. The card waits for an agent, then follows its run.
+
+<p align="center">
+  <img src="docs/tour-send.gif" alt="The card menu opens on 'Clean up unused feature flags' and Send to agent is chosen; the form gets project shop-web, an instruction, model Opus (the hint line changes as the model changes) and effort Thorough; after Send the card reads 'Waiting · Opus', then 'Agent working' as an agent takes it and its steps appear in In progress" width="760">
+  <br><sub>Hand a task to an agent on the model you choose.</sub>
+</p>
+
+**Agent runs.** Runs report live. A run that keeps failing raises a banner. Seven views show the same work: Runs, Lanes, Tree, Graph, Trace, Queue and Ledger.
+
+<p align="center">
+  <img src="docs/tour-agents.gif" alt="The Agents tab: a red banner says the Perf agent retried a step three times; a step finishes on a running run; then the Lanes, Tree, Graph, Trace, Queue and Ledger views appear one after another" width="760">
+  <br><sub>Every run, live, in seven views.</sub>
+</p>
+
+**Steer a run.** Write a note to a running agent, or ask it to skip a step. The agent answers on the same card.
+
+<p align="center">
+  <img src="docs/tour-plan.gif" alt="The Plan tab: the note 'Use a scratch database, then compare row counts' is sent to the restore drill run and the agent's answer appears under it; then 'Skip this step' on the map loader run strikes through the retrying step and starts the next one" width="760">
+  <br><sub>Notes and requests to a running agent, and its answers.</sub>
+</p>
+
+**Calls.** An agent rings when it needs you. Answer, type a reply, and it lands on the run as a note that the agent answers.
+
+<p align="center">
+  <img src="docs/tour-call.gif" alt="A call card slides in from the Lead agent about the nightly backup; it is answered, the question shows, the reply 'Scratch database, please' is typed and sent; the Plan tab then shows the reply as a note on the run with the agent's answer" width="760">
+  <br><sub>An agent asks a question by call.</sub>
+</p>
+
+**Pictures.** Attach screenshots or sketches to a card, then open them full size and zoom.
+
+<p align="center">
+  <img src="docs/tour-pictures.gif" alt="A picture is added to the 'Clean up unused feature flags' card from its menu and shows as a thumbnail; a thumbnail on another card opens in the picture viewer, steps to the next picture, zooms in and closes" width="760">
+  <br><sub>Pictures on tasks.</sub>
+</p>
+
+**Looks and phones.** Light or dark, Navy or Graphite, English or Thai. The same page works at 390 and 360 px wide.
+
+<p align="center">
+  <img src="docs/tour-looks.gif" alt="Settings open; the theme switches to Light, the colours to Graphite and the language to Thai, then back to English, Navy and Dark; then the board shows in two phone frames, 390 and 360 px wide, where the Agents and Plan tabs are tapped" width="760">
+  <br><sub>Themes, colours, languages and phone widths.</sub>
+</p>
 
 <p align="right"><a href="#top">back to top ↑</a></p>
 
@@ -335,6 +393,6 @@ Licensed under the [MIT license](LICENSE).
 
 Unless you explicitly state otherwise, any contribution you intentionally submit for inclusion in this project is licensed as above, without any additional terms or conditions.
 
-The sample data in `dev/seed.json`, the sample pictures in `dev/_blob/` and the screenshots in `docs/` were made for this project and are under the same license. Third-party marks and fonts keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The sample data in `dev/seed.json`, the sample pictures in `dev/_blob/` and the screenshots and clips in `docs/` were made for this project and are under the same license. Third-party marks and fonts keep their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 <p align="right"><a href="#top">back to top ↑</a></p>
