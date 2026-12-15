@@ -1,0 +1,458 @@
+{
+ "_at": 1800000000000,
+ "tasks": [
+  {
+   "id": "t-release-notes",
+   "text": "Write the release notes for v0.3",
+   "tag": "#docs",
+   "lane": "today",
+   "status": "next",
+   "done": false,
+   "doneAt": null,
+   "createdAt": 1799982000000,
+   "order": 1799982000000
+  },
+  {
+   "id": "t-login-test",
+   "text": "Fix the flaky login test on CI",
+   "tag": "#ci",
+   "lane": "today",
+   "status": "doing",
+   "done": false,
+   "doneAt": null,
+   "createdAt": 1799970000000,
+   "order": 1799970000000
+  },
+  {
+   "id": "t-settings",
+   "text": "Build the settings page from the sketch",
+   "tag": "#design",
+   "lane": "today",
+   "status": "doing",
+   "done": false,
+   "doneAt": null,
+   "createdAt": 1799946000000,
+   "order": 1799946000000,
+   "images": [
+    "a0000000000000000000000000000000"
+   ]
+  },
+  {
+   "id": "t-db-compare",
+   "text": "Compare SQLite and DuckDB for the stats export",
+   "tag": "#research",
+   "lane": "week",
+   "status": "todo",
+   "done": false,
+   "doneAt": null,
+   "createdAt": 1799916000000,
+   "order": 1799916000000
+  },
+  {
+   "id": "t-map-profile",
+   "text": "Profile the map loader on a low-end phone",
+   "tag": "#perf",
+   "lane": "week",
+   "status": "test",
+   "done": false,
+   "doneAt": null,
+   "createdAt": 1799880000000,
+   "order": 1799880000000,
+   "images": [
+    "a0000000000000000000000000000002"
+   ]
+  },
+  {
+   "id": "t-font-email",
+   "text": "Reply to the font license email",
+   "tag": "#admin",
+   "lane": "later",
+   "status": "pending",
+   "done": false,
+   "doneAt": null,
+   "createdAt": 1799844000000,
+   "order": 1799844000000
+  },
+  {
+   "id": "t-readme-shots",
+   "text": "Add dark mode screenshots to the README",
+   "tag": "#docs",
+   "lane": "week",
+   "status": "todo",
+   "done": false,
+   "doneAt": null,
+   "createdAt": 1799958000000,
+   "order": 1799958000000,
+   "images": [
+    "a0000000000000000000000000000001",
+    "a0000000000000000000000000000003"
+   ]
+  },
+  {
+   "id": "t-flags",
+   "text": "Clean up unused feature flags",
+   "tag": "#cleanup",
+   "lane": "later",
+   "status": "todo",
+   "done": false,
+   "doneAt": null,
+   "createdAt": 1799820000000,
+   "order": 1799820000000
+  },
+  {
+   "id": "t-backup",
+   "text": "Set up the nightly backup",
+   "tag": "#infra",
+   "lane": "today",
+   "status": "done",
+   "done": true,
+   "doneAt": 1799988000000,
+   "createdAt": 1799760000000,
+   "order": 1799760000000
+  },
+  {
+   "id": "t-routes",
+   "text": "Rename the API routes to plural nouns",
+   "tag": "#api",
+   "lane": "today",
+   "status": "done",
+   "done": true,
+   "doneAt": 1799922000000,
+   "createdAt": 1799700000000,
+   "order": 1799700000000
+  },
+  {
+   "id": "t-node",
+   "text": "Upgrade Node to 22",
+   "tag": "#infra",
+   "lane": "week",
+   "status": "done",
+   "done": true,
+   "doneAt": 1799826000000,
+   "createdAt": 1799640000000,
+   "order": 1799640000000
+  }
+ ],
+ "agentRuns": [
+  {
+   "id": "run-settings-page",
+   "title": "Settings page: build from the sketch",
+   "project": "shop-web",
+   "agent": "Lead agent",
+   "model": "opus",
+   "effort": "high",
+   "status": "running",
+   "taskId": "t-settings",
+   "startedAt": 1799994300000,
+   "updatedAt": 1799999880000,
+   "now": "UI agent is wiring the form to the API",
+   "summary": "",
+   "steps": [
+    {
+     "label": "Read the sketch and the style tokens",
+     "status": "done",
+     "agent": "Lead agent",
+     "startedAt": 1799994300000,
+     "note": "12 fields, 3 sections"
+    },
+    {
+     "label": "Plan the components",
+     "status": "done",
+     "agent": "Lead agent",
+     "startedAt": 1799994720000
+    },
+    {
+     "label": "Build the form and validation",
+     "status": "running",
+     "agent": "UI agent",
+     "startedAt": 1799996400000,
+     "model": "sonnet",
+     "effort": "medium",
+     "expectMin": 45,
+     "childRun": "run-settings-ui"
+    },
+    {
+     "label": "Write the tests",
+     "status": "queued",
+     "agent": "Test agent",
+     "model": "haiku"
+    },
+    {
+     "label": "Review the change",
+     "status": "queued",
+     "agent": "Review agent"
+    }
+   ]
+  },
+  {
+   "id": "run-settings-ui",
+   "title": "Settings form and validation",
+   "project": "shop-web",
+   "agent": "UI agent",
+   "model": "sonnet",
+   "effort": "medium",
+   "status": "running",
+   "startedAt": 1799996400000,
+   "updatedAt": 1799999940000,
+   "now": "Hooking the save button to PATCH /settings",
+   "summary": "",
+   "steps": [
+    {
+     "label": "Form layout",
+     "status": "done",
+     "agent": "UI agent",
+     "startedAt": 1799996400000,
+     "note": "3 sections, 12 fields"
+    },
+    {
+     "label": "Validation rules",
+     "status": "done",
+     "agent": "UI agent",
+     "startedAt": 1799997540000
+    },
+    {
+     "label": "Save and error states",
+     "status": "running",
+     "agent": "UI agent",
+     "startedAt": 1799998920000,
+     "expectMin": 20
+    }
+   ]
+  },
+  {
+   "id": "run-backup-drill",
+   "title": "Nightly backup: restore drill",
+   "project": "infra",
+   "agent": "Ops agent",
+   "model": "sonnet",
+   "effort": "medium",
+   "status": "running",
+   "startedAt": 1799997600000,
+   "updatedAt": 1799999640000,
+   "now": "Waiting for your answer",
+   "needs": "Restore into staging or into a scratch database?",
+   "summary": "",
+   "steps": [
+    {
+     "label": "Take a fresh backup",
+     "status": "done",
+     "agent": "Ops agent",
+     "startedAt": 1799997600000,
+     "note": "2.1 GB in 4 min"
+    },
+    {
+     "label": "Pick where to restore",
+     "status": "running",
+     "agent": "Ops agent",
+     "startedAt": 1799999280000,
+     "needs": "Restore into staging or into a scratch database?"
+    },
+    {
+     "label": "Restore and compare row counts",
+     "status": "queued",
+     "agent": "Ops agent"
+    }
+   ]
+  },
+  {
+   "id": "run-map-profile",
+   "title": "Map loader profile on a low-end phone",
+   "project": "map-viewer",
+   "agent": "Perf agent",
+   "model": "opus",
+   "effort": "high",
+   "status": "running",
+   "startedAt": 1799995800000,
+   "updatedAt": 1799999820000,
+   "now": "Retrying the trace after the device dropped",
+   "summary": "",
+   "steps": [
+    {
+     "label": "Build a release APK",
+     "status": "done",
+     "agent": "Perf agent",
+     "startedAt": 1799995800000
+    },
+    {
+     "label": "Record a trace while panning",
+     "status": "running",
+     "agent": "Perf agent",
+     "startedAt": 1799998200000,
+     "expectMin": 15,
+     "attempts": 3,
+     "error": "adb: device offline",
+     "tries": [
+      {
+       "at": 1799998440000,
+       "error": "adb: device offline"
+      },
+      {
+       "at": 1799999160000,
+       "error": "trace file empty (0 bytes)"
+      },
+      {
+       "at": 1799999760000,
+       "error": "adb: device offline"
+      }
+     ]
+    },
+    {
+     "label": "Find the slowest frames",
+     "status": "queued",
+     "agent": "Perf agent"
+    }
+   ]
+  },
+  {
+   "id": "run-login-test",
+   "title": "Flaky login test: find the cause",
+   "project": "shop-web",
+   "agent": "Debug agent",
+   "model": "opus",
+   "effort": "high",
+   "status": "done",
+   "startedAt": 1799968800000,
+   "updatedAt": 1799974200000,
+   "finishedAt": 1799974200000,
+   "summary": "Race between the session cookie and the redirect; fixed with an await, 200 runs green",
+   "steps": [
+    {
+     "label": "Reproduce the failure",
+     "status": "done",
+     "agent": "Debug agent",
+     "startedAt": 1799968800000,
+     "note": "fails 7 of 200 runs"
+    },
+    {
+     "label": "Bisect the cause",
+     "status": "done",
+     "agent": "Debug agent",
+     "startedAt": 1799970600000
+    },
+    {
+     "label": "Fix and rerun 200 times",
+     "status": "done",
+     "agent": "Debug agent",
+     "startedAt": 1799972700000,
+     "note": "200/200 pass"
+    }
+   ]
+  },
+  {
+   "id": "run-release-notes",
+   "title": "Release notes draft for v0.3",
+   "project": "shop-web",
+   "agent": "Docs agent",
+   "model": "haiku",
+   "effort": "low",
+   "status": "done",
+   "startedAt": 1799984400000,
+   "updatedAt": 1799985000000,
+   "finishedAt": 1799985000000,
+   "summary": "Draft in docs/RELEASE_NOTES.md: 9 changes, 2 breaking",
+   "steps": [
+    {
+     "label": "Read merged pull requests",
+     "status": "done",
+     "agent": "Docs agent",
+     "startedAt": 1799984400000
+    },
+    {
+     "label": "Write the draft",
+     "status": "done",
+     "agent": "Docs agent",
+     "startedAt": 1799984700000
+    }
+   ]
+  },
+  {
+   "id": "run-db-compare",
+   "title": "SQLite vs DuckDB for the stats export",
+   "project": "shop-web",
+   "agent": "Research agent",
+   "model": "sonnet",
+   "effort": "medium",
+   "status": "failed",
+   "taskId": "t-db-compare",
+   "startedAt": 1799922000000,
+   "updatedAt": 1799925600000,
+   "finishedAt": 1799925600000,
+   "summary": "Stopped: the sample export file is missing from the repo",
+   "steps": [
+    {
+     "label": "Load the sample export",
+     "status": "failed",
+     "agent": "Research agent",
+     "startedAt": 1799922000000,
+     "error": "data/stats.csv not found"
+    },
+    {
+     "label": "Time both engines",
+     "status": "skipped",
+     "agent": "Research agent"
+    }
+   ]
+  },
+  {
+   "id": "run-plan-checkout",
+   "title": "Checkout page: one-step payment",
+   "project": "shop-web",
+   "agent": "Lead agent",
+   "model": "opus",
+   "effort": "high",
+   "status": "planned",
+   "phase": 2,
+   "waits": "After the settings page ships",
+   "startedAt": 1799998200000,
+   "updatedAt": 1799998200000,
+   "summary": "",
+   "steps": [
+    {
+     "label": "Map the current checkout flow",
+     "status": "queued",
+     "agent": "Lead agent"
+    },
+    {
+     "label": "Build the one-step form",
+     "status": "queued",
+     "agent": "UI agent",
+     "model": "sonnet"
+    },
+    {
+     "label": "Security review of the payment call",
+     "status": "queued",
+     "agent": "Review agent",
+     "model": "opus"
+    }
+   ]
+  }
+ ],
+ "agentAsks": [
+  {
+   "id": "ask-t-readme-shots",
+   "taskId": "t-readme-shots",
+   "text": "Add dark mode screenshots to the README",
+   "project": "shop-web",
+   "note": "Use the sample data only",
+   "effort": "medium",
+   "model": "haiku",
+   "status": "waiting",
+   "at": 1799998800000,
+   "by": "user"
+  },
+  {
+   "id": "ask-t-settings",
+   "taskId": "t-settings",
+   "text": "Build the settings page from the sketch",
+   "project": "shop-web",
+   "note": "",
+   "effort": "high",
+   "model": "opus",
+   "status": "taken",
+   "runId": "run-settings-page",
+   "at": 1799994000000,
+   "takenAt": 1799994300000,
+   "by": "user"
+  }
+ ]
+}

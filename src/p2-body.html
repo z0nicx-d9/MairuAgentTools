@@ -1,0 +1,242 @@
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <h1 data-i18n="title">To-Do List</h1>
+      <p class="top-date"><span id="sumDate"></span><span class="conn" id="status" hidden><span class="dot" aria-hidden="true"></span><span id="statusText"></span></span></p>
+    </div>
+    <div class="top-right">
+      <button type="button" class="tl" id="agentPill" hidden><span class="rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tl-label"><span id="agentPillText"></span></span></button>
+      <button type="button" class="icon-btn call-open" id="callBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="icon-btn" id="settingsBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings"><svg class="gear" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
+    </div>
+  </header>
+
+  <section class="stats" data-i18n-aria="summaryAria" aria-label="Summary" hidden>
+    <article class="stat" aria-labelledby="sumLabel">
+      <p class="k"><span id="sumLabel" data-i18n="progressLabel">Today</span><span id="sumPct"></span></p>
+      <div class="stat-row">
+        <p class="big"><span class="roll-box" id="doneToday">0</span><span class="of">/<span class="roll-box" id="totalToday">0</span></span></p>
+        <div class="pbar" id="bar" role="progressbar" aria-labelledby="sumLabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="pfill" id="barFill"><i class="pshine" id="barShine"></i></i></div>
+      </div>
+      <p class="sub" id="sumNote"></p>
+    </article>
+    <article class="stat">
+      <p class="k"><span data-i18n="openLabel">Open</span></p>
+      <p class="big"><span class="roll-box" id="openCount">0</span></p>
+      <p class="sub" id="openNote"></p>
+    </article>
+    <article class="stat">
+      <p class="k"><span data-i18n="agentsLabel">Agents</span><span id="agentsK"></span></p>
+      <div><button type="button" class="tl is-flat" id="agentStat"><span class="rays is-still" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tl-label"><span id="agentStatText"></span></span></button></div>
+      <p class="sub" id="agentsNote"></p>
+    </article>
+    <article class="stat" aria-labelledby="chartLabel">
+      <p class="k"><span id="chartLabel" data-i18n="chartLabel">Done · 14 days</span><span id="chartTotal"></span></p>
+      <div class="spark" id="chart" role="img" aria-label=""></div>
+      <div class="spark-axis"><span id="axisStart"></span><span data-i18n="axisToday">Today</span></div>
+    </article>
+    <aside class="examples" id="examples" hidden>
+      <p id="examplesText"></p>
+      <button type="button" class="btn-sec" id="clearExamples" data-i18n="examplesClear">Remove examples</button>
+    </aside>
+  </section>
+
+  <main class="board" id="board" data-i18n-aria="boardAria" aria-label="Task board">
+    <div class="board-head" id="boardHead">
+      <div id="tabSeg" hidden></div>
+      <div class="pfilter" id="pfilter" hidden>
+        <button type="button" class="pf-btn" id="pfBtn" aria-haspopup="true" aria-expanded="false" aria-controls="pfPanel"><span class="pf-btn-k" data-i18n="pfLabel">Project</span><span class="pf-btn-v" id="pfBtnV"></span></button>
+        <div class="pf-panel" id="pfPanel" role="group" aria-labelledby="pfPanelTitle" hidden>
+          <div class="pf-panel-head"><p class="label" id="pfPanelTitle" data-i18n="pfPanel">Projects to show</p><span class="pf-quick"><button type="button" class="link-btn" id="pfAllBtn" data-i18n="pfSelectAll">Select all</button><button type="button" class="link-btn" id="pfClearBtn" data-i18n="pfClear">Clear</button></span></div>
+          <div class="pf-list" id="pfList"></div>
+          <p class="pf-note" data-i18n="pfNote">Nothing ticked shows everything</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-tasks">
+      <div class="toolbar">
+        <div id="viewSeg"></div>
+        <form class="intake" id="intake" autocomplete="off">
+          <label class="sr-only" for="taskInput" data-i18n="inputLabel">New task</label>
+          <div class="field" id="field"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input type="text" id="taskInput" name="task" maxlength="240" data-i18n-placeholder="inputPlaceholder" placeholder="Add a task" enterkeyhint="send"></div>
+          <div id="whenSeg"></div>
+          <button type="submit" class="btn-primary" id="sortBtn" data-i18n="sortButton">Add</button>
+        </form>
+      </div>
+      <p class="hint" data-i18n="hint"></p>
+      <div class="lane-tabs" id="laneTabsWrap"><div id="laneTabs"></div></div>
+      <div class="lanes" id="lanes">
+        <section class="lane" data-lane="next" id="lane-next" aria-labelledby="h-next"><header class="lane-head"><h2 class="lane-h" id="h-next"><button type="button" class="lane-btn"><span class="lane-dot" aria-hidden="true"></span><span data-i18n-col="next">Up Next</span></button></h2><span class="count" data-count="next">0</span></header><ul class="cards" data-board="next"></ul><p class="lane-empty" data-empty="next"></p></section>
+        <section class="lane" data-lane="todo" id="lane-todo" aria-labelledby="h-todo"><header class="lane-head"><h2 class="lane-h" id="h-todo"><button type="button" class="lane-btn"><span class="lane-dot" aria-hidden="true"></span><span data-i18n-col="todo">Todo</span></button></h2><span class="count" data-count="todo">0</span></header><ul class="cards" data-board="todo"></ul><p class="lane-empty" data-empty="todo"></p></section>
+        <section class="lane" data-lane="doing" id="lane-doing" aria-labelledby="h-doing"><header class="lane-head"><h2 class="lane-h" id="h-doing"><button type="button" class="lane-btn"><span class="lane-dot" aria-hidden="true"></span><span data-i18n-col="doing">In progress</span></button></h2><span class="count" data-count="doing">0</span></header><ul class="cards" data-board="doing"></ul><p class="lane-empty" data-empty="doing"></p></section>
+        <section class="lane" data-lane="test" id="lane-test" aria-labelledby="h-test"><header class="lane-head"><h2 class="lane-h" id="h-test"><button type="button" class="lane-btn"><span class="lane-dot" aria-hidden="true"></span><span data-i18n-col="test">Test</span></button></h2><span class="count" data-count="test">0</span></header><ul class="cards" data-board="test"></ul><p class="lane-empty" data-empty="test"></p></section>
+        <section class="lane" data-lane="pending" id="lane-pending" aria-labelledby="h-pending"><header class="lane-head"><h2 class="lane-h" id="h-pending"><button type="button" class="lane-btn"><span class="lane-dot" aria-hidden="true"></span><span data-i18n-col="pending">Pending</span></button></h2><span class="count" data-count="pending">0</span></header><ul class="cards" data-board="pending"></ul><p class="lane-empty" data-empty="pending"></p></section>
+      </div>
+      <div class="inbox" id="inbox" hidden></div>
+      <section class="done" id="doneSec" data-lane="done" aria-labelledby="h-done">
+        <header class="done-head"><span class="lane-dot" aria-hidden="true"></span><h2 id="h-done" data-i18n-col="done">Done</h2><span class="count" data-count="done">0</span><span class="done-sub" id="doneSub"></span><button type="button" class="link-btn" id="doneToggle" hidden></button></header>
+        <ul class="rows" data-board="done"></ul>
+        <p class="lane-empty" data-empty="done"></p>
+        <p class="done-more" id="doneMore" hidden><span id="doneMoreText"></span> <button type="button" class="link-btn" id="pruneOld" data-i18n="pruneOld">Delete them</button></p>
+      </section>
+    </div>
+
+    <div class="panel" id="panel-agents" hidden>
+      <div class="toolbar"><div id="agViewSeg"></div><div class="toolbar-end" id="agTools"></div></div>
+      <section class="alerts" id="alerts" hidden><p class="alerts-title" id="alertsTitle"></p><ul class="alerts-list" id="alertsList"></ul></section>
+      <div class="rp-bar" id="rpBar" role="group" aria-label="Replay" hidden></div>
+      <div class="agv" id="agv-runs">
+        <p class="agents-empty" id="agentsEmpty"></p>
+        <div class="agents-head" id="runningHead"><p class="label"><span data-i18n="agentsRunning">Running</span><span class="n" id="runningN"></span></p></div>
+        <div class="runs" id="runsRunning"></div>
+        <p class="runs-none" id="runsNone" data-i18n="agentsNoneRunning"></p>
+        <div class="agents-head" id="staleHead"><p class="label"><span data-i18n="agentsStale">Needs a look</span><span class="n" id="staleN"></span></p></div>
+        <div class="runs" id="runsStale"></div>
+        <div class="agents-head" id="finishedHead"><p class="label"><span data-i18n="agentsFinished">Finished</span><span class="n" id="finishedN"></span></p><button type="button" class="link-btn" id="clearRuns" data-i18n="clearFinished">Clear finished</button></div>
+        <div class="runs" id="runsFinished"></div>
+        <p class="runs-none" id="runsOlder" hidden></p>
+        <p class="agents-hint" data-i18n="agentsHint"></p>
+      </div>
+      <div class="agv" id="agv-lanes" hidden></div>
+      <div class="agv" id="agv-tree" hidden></div>
+      <div class="agv" id="agv-graph" hidden></div>
+      <div class="agv" id="agv-trace" hidden></div>
+      <div class="agv" id="agv-queue" hidden></div>
+      <div class="agv" id="agv-ledger" hidden></div>
+    </div>
+
+    <div class="panel" id="panel-plan" hidden>
+      <div class="plan">
+        <p class="plan-hint" data-i18n="planHint"></p>
+        <div class="plan" id="steerList"></div>
+        <p class="agents-empty" id="planEmpty"></p>
+        <div class="plan" id="planList"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="keys" id="keys" data-i18n-aria="keysAria" aria-label="Keyboard shortcuts"></footer>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="sr-only" id="announcer" aria-live="polite"></div>
+<div class="menu" id="menu" role="menu" hidden></div>
+<input type="file" id="picInput" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+<div class="settings" id="settings" role="dialog" aria-labelledby="setTitle" hidden>
+  <h2 id="setTitle" data-i18n="settings">Settings</h2>
+  <div class="set-row"><p class="label" data-i18n="setPalette">Colours</p><div id="palSeg"></div></div>
+  <div class="set-row"><p class="label" data-i18n="setTheme">Theme</p><div id="themeSeg"></div></div>
+  <div class="set-row"><p class="label" data-i18n="langLabel">Language</p><div id="langSeg"></div></div>
+  <div class="set-switch"><span data-i18n="picsLabel">Picture previews on cards</span><button type="button" class="switch" id="picsBtn" role="switch" aria-checked="true" data-i18n-aria="picsLabel" aria-label="Picture previews on cards"></button></div>
+  <div class="set-switch"><span data-i18n="soundLabel">Sound</span><button type="button" class="switch" id="soundBtn" role="switch" aria-checked="true" data-i18n-aria="soundLabel" aria-label="Sound"></button></div>
+  <div class="set-row"><p class="label" id="callNameLabel">Assistant name</p><input class="set-input" id="callName" maxlength="24" autocomplete="off"></div>
+  <div class="set-row"><p class="label" id="callVoiceLabel">Voice when agents call</p><select class="set-input" id="callVoice"></select><p class="set-note" id="callVoiceNote"></p></div>
+  <div class="set-row" id="exportRow" hidden><p class="label" data-i18n="export">Export</p><div class="set-btns"><button type="button" class="btn-sec" id="exportJson" data-i18n="exportJson">JSON</button><button type="button" class="btn-sec" id="exportCsv" data-i18n="exportCsv">CSV</button></div></div>
+  <p class="set-note" id="storeNote"></p>
+</div>
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+  <div class="lb-wrap">
+    <div class="lb-head">
+      <p class="lb-title" id="lbTitle"><span id="lbName"></span><span class="lb-run" id="lbRun"></span></p>
+      <div class="lb-modes" id="lbModes" role="group" hidden>
+        <button type="button" data-mode="slide" aria-pressed="true" id="lbModeSlide"></button>
+        <button type="button" data-mode="side" aria-pressed="false" id="lbModeSide"></button>
+      </div>
+      <div class="lb-zoom" id="lbZoom" hidden>
+        <button type="button" class="lb-btn" id="lbZoomOut">−</button>
+        <button type="button" class="lb-zpct" id="lbZoomPct">100%</button>
+        <button type="button" class="lb-btn" id="lbZoomIn">+</button>
+      </div>
+      <button type="button" class="lb-btn lb-full" id="lbFull"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="lf-in" d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="lf-out" d="M6 2.5V6H2.5M13.5 6H10V2.5M10 13.5V10h3.5M2.5 10H6v3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="lb-btn lb-del" id="lbDel" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 4.5h9M6.5 4.5V3h3v1.5M5 4.5l.6 8.5h4.8l.6-8.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="lb-btn" id="lbPrev">‹</button>
+      <button type="button" class="lb-btn" id="lbNext">›</button>
+      <button type="button" class="lb-btn" id="lbClose">✕</button>
+    </div>
+    <div class="lb-body" id="lbBody"></div>
+    <div class="lb-foot"><p class="lb-caption" id="lbCaption"></p><span class="lb-pos" id="lbPos"></span></div>
+  </div>
+</dialog>
+
+<dialog class="ask-dlg" id="askDlg" aria-labelledby="askTitle">
+  <form class="ask-form" id="askForm">
+    <div class="ask-head"><h2 class="ask-title" id="askTitle"></h2><button type="button" class="lb-btn" id="askClose">✕</button></div>
+    <div class="ask-task"><span id="askTask"></span></div>
+    <label class="ask-k" for="askProject" id="askProjectK"></label>
+    <div class="cd-row ask-projects" id="askProjects"></div>
+    <div class="field ask-field"><input id="askProject" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <label class="ask-k" for="askNote" id="askNoteK"></label>
+    <div class="field ask-field is-area"><textarea id="askNote" rows="3" maxlength="600"></textarea></div>
+    <p class="ask-k" id="askModelK"></p>
+    <div class="cd-row" id="askModel" role="group" aria-labelledby="askModelK" aria-describedby="askModelHint"></div>
+    <p class="ask-sub" id="askModelHint" aria-live="polite"></p>
+    <p class="ask-k" id="askEffortK"></p>
+    <div class="cd-row" id="askEffort" role="group" aria-labelledby="askEffortK"></div>
+    <p class="ask-hint" id="askHint"></p>
+    <div class="ask-foot"><button type="button" class="btn-sec is-danger" id="askCancel" hidden></button><span class="ask-gap"></span><button type="button" class="btn-sec" id="askBack"></button><button type="submit" class="btn-primary" id="askSend"></button></div>
+  </form>
+</dialog>
+
+<template id="cardTpl">
+  <li class="card" tabindex="0">
+    <div class="card-main">
+      <label class="check"><input type="checkbox"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3.8 8.3l2.7 2.7 5.7-6"/></svg></span></label>
+      <p class="text clamp"><span></span></p>
+      <button type="button" class="more" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3" fill="currentColor"/><circle cx="8" cy="8" r="1.3" fill="currentColor"/><circle cx="12.5" cy="8" r="1.3" fill="currentColor"/></svg></button>
+    </div>
+    <p class="desc" hidden></p>
+    <div class="card-foot"><span class="chip"></span><span class="tag"></span><button type="button" class="more-text" hidden></button></div>
+  </li>
+</template>
+
+<template id="runTpl">
+  <article class="run">
+    <details class="run-details">
+      <summary>
+        <span class="run-head"><svg class="run-caret" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="run-title"></span><span class="run-pv" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="2" width="10" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="4.2" cy="5" r="1" fill="currentColor"/><path d="M2 9.2l2.8-2.6 2 1.7 1.5-1.2L10.5 9" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><span class="run-pv-n"></span></span><span class="health" hidden></span><span class="run-chip"></span></span>
+        <span class="run-sub"><span class="agent-badge run-agent" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.6" y="3.2" width="8.8" height="6.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 1.2v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="4.4" cy="6.6" r="0.95" fill="currentColor"/><circle cx="7.6" cy="6.6" r="0.95" fill="currentColor"/></svg><span class="sr-only agent-by"></span><span class="agent-name"></span></span><span class="model-badge run-model" hidden><i class="mdot" aria-hidden="true"></i><span class="sr-only model-sr"></span><span class="model-name" aria-hidden="true"></span><span class="model-fx" aria-hidden="true"></span><span class="effort-meter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></span></span><span class="run-meta"></span></span>
+        <span class="run-now" hidden></span>
+        <span class="run-progress"><span class="pbar"><i class="pfill"><i class="pshine"></i></i></span><span class="run-count" aria-hidden="true"></span><span class="sr-only run-count-sr"></span></span>
+      </summary>
+      <ol class="steps"></ol>
+      <div class="trouble" hidden>
+        <p class="trouble-why"></p>
+        <ul class="trouble-list"></ul>
+        <p class="trouble-req" hidden></p>
+        <div class="trouble-actions">
+          <button type="button" class="btn-sec" data-act="check"></button>
+          <button type="button" class="btn-sec" data-act="skip"></button>
+          <button type="button" class="btn-sec is-danger" data-act="stop"></button>
+          <button type="button" class="btn-sec is-quiet" data-act="copy"></button>
+        </div>
+      </div>
+      <div class="stale-box" hidden>
+        <p class="stale-why"></p>
+        <div class="run-actions">
+          <button type="button" class="btn-sec is-danger" data-act="markstop"></button>
+          <button type="button" class="btn-sec" data-act="check"></button>
+          <button type="button" class="btn-sec is-quiet" data-act="copy"></button>
+        </div>
+        <p class="trouble-req" hidden></p>
+      </div>
+      <p class="run-summary" hidden></p>
+    </details>
+    <div class="previews" hidden><p class="label previews-label"></p><div class="pv-strip"></div></div>
+    <button type="button" class="run-call" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.5 4-2 1.4a11 11 0 0 0 6.4 6.4l1.4-2 4 1.5v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="currentColor"/></svg></button>
+    <button type="button" class="run-remove"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </article>
+</template>
+
+<template id="stepTpl">
+  <li class="step"><svg class="step-icon" viewBox="0 0 20 20" aria-hidden="true"><circle class="ring" cx="10" cy="10" r="8"/><path class="arc" d="M10 2a8 8 0 0 1 8 8"/><path class="tick" d="M6.3 10.4l2.5 2.5 4.9-5.3"/><path class="cross" d="M7.4 7.4l5.2 5.2M12.6 7.4l-5.2 5.2"/><path class="dash" d="M6.5 10h7"/></svg><span class="step-text"><span class="sr-only step-state"></span><span class="step-label"></span><span class="agent-badge step-agent" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.6" y="3.2" width="8.8" height="6.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 1.2v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="4.4" cy="6.6" r="0.95" fill="currentColor"/><circle cx="7.6" cy="6.6" r="0.95" fill="currentColor"/></svg><span class="sr-only agent-by"></span><span class="agent-name"></span></span><span class="model-badge step-model" hidden><i class="mdot" aria-hidden="true"></i><span class="sr-only model-sr"></span><span class="model-name" aria-hidden="true"></span><span class="model-fx" aria-hidden="true"></span><span class="effort-meter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></span></span><span class="step-time" hidden></span><span class="step-note" hidden></span><span class="step-err" hidden></span></span></li>
+</template>
+
+<template id="agentCardTpl">
+  <li class="card is-agent" tabindex="0">
+    <button type="button" class="card-thumb" hidden><span class="pv-img"></span></button>
+    <div class="card-main"><span class="agent-ico"><svg class="step-icon" viewBox="0 0 20 20" aria-hidden="true"><circle class="ring" cx="10" cy="10" r="8"/><path class="arc" d="M10 2a8 8 0 0 1 8 8"/><path class="tick" d="M6.3 10.4l2.5 2.5 4.9-5.3"/><path class="cross" d="M7.4 7.4l5.2 5.2M12.6 7.4l-5.2 5.2"/><path class="dash" d="M6.5 10h7"/></svg></span><p class="text clamp"><span></span></p><span class="more-ph"></span></div>
+    <div class="card-foot"><span class="agent-badge card-agent" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.6" y="3.2" width="8.8" height="6.8" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 1.2v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="4.4" cy="6.6" r="0.95" fill="currentColor"/><circle cx="7.6" cy="6.6" r="0.95" fill="currentColor"/></svg><span class="sr-only agent-by"></span><span class="agent-name"></span></span><span class="model-badge card-model" hidden><i class="mdot" aria-hidden="true"></i><span class="sr-only model-sr"></span><span class="model-name" aria-hidden="true"></span><span class="model-fx" aria-hidden="true"></span><span class="effort-meter" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></span></span><span class="chip"></span><span class="tag"></span></div>
+  </li>
+</template>
