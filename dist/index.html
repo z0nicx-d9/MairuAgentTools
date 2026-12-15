@@ -621,6 +621,15 @@ button, input, textarea { font: inherit; color: inherit; }
 .run-call:hover { background: var(--card-2); }
 .run-call svg { width: 14px; height: 14px; }
 .run:has(.run-call:not([hidden])) .run-head { padding-right: 62px; }
+/* phones: the title gets the whole first line, and the state pills move under it, lined up with the title */
+@media (max-width: 560px) {
+  .run-head { flex-wrap: wrap; row-gap: 6px; }
+  .run-head > .run-caret { order: 1; }
+  .run-head > .run-title { order: 2; flex-basis: calc(100% - 26px); }
+  .run-head::after { content: ""; order: 3; flex: 0 0 16px; height: 0; }
+  .run-head > :not(.run-caret):not(.run-title) { order: 4; }
+  .fold-head > .fold-side { grid-row: 2; grid-column: 2 / 3; justify-self: start; }
+}
 .run-remove:hover { background: var(--card-2); color: var(--ink); }
 .run-remove svg { width: 13px; height: 13px; }
 .run-sub { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-left: 26px; min-width: 0; }
