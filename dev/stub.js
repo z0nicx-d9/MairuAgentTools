@@ -78,9 +78,12 @@
   const now = () => Date.now();
   window.__sim = {
     db: cols,
+    // Write or read any document, as an agent would; scripts use these to act out a run.
+    put(name, id, data) { col(name).set(id, JSON.parse(JSON.stringify(data))); emit(name); },
+    get(name, id) { const d = col(name).get(id); return d && JSON.parse(JSON.stringify(d)); },
     call(reason = "permission", runId = "") {
       const id = "call-" + now();
-      col("agentCalls").set(id, { runId, title: "Profile the map loader on a low-end phone", project: "map-viewer", agent: "Lead agent", reason, text: "Hi, the sound bug fix is done. Shall I publish it?", audio: "", status: "ringing", at: now() });
+      col("agentCalls").set(id, { runId, title: "Profile the map loader on a low-end phone", project: "map-viewer", agent: "Lead agent", reason, text: "The map loader is 1.4 seconds faster on a low-end phone now. Shall I open a pull request?", audio: "", status: "ringing", at: now() });
       emit("agentCalls");
       return id;
     },
@@ -143,9 +146,9 @@
     ["2 · Tick a task", async () => { tab("tasks"); const v = $('#viewSeg [data-value="board"]'); if (v) v.click(); scrollToBoard(); await wait(500); const cb = document.querySelector('[data-board="next"] .card:not(.is-agent) input[type=checkbox]'); if (cb) cb.click(); }],
     ["3 · Board ↔ list", async () => { tab("tasks"); scrollToBoard(); await wait(400); const cur = $('#viewSeg [data-active]'); const next = cur && cur.dataset.value === "board" ? "list" : "board"; $(`#viewSeg [data-value="${next}"]`).click(); }],
     ["4 · Add a task", async () => { tab("tasks"); scrollToBoard(); await wait(400); const i = $("#taskInput"); i.value = "New task added at " + new Date().toLocaleTimeString(); $("#intake").requestSubmit(); }],
-    ["5 · Agent: next step", async () => { if (![...col("agentRuns").values()].some((r) => r.title && r.title.startsWith("Sim:"))) { __sim.addRun(); await wait(800); } __sim.advance(); }],
+    ["5 · Agent: next step", async () => { if (![...col("agentRuns").keys()].some((k) => k.startsWith("sim-run-"))) { __sim.addRun(); await wait(800); } __sim.advance(); }],
     ["6 · Send a note → agent acks", async () => {
-      if (![...col("agentRuns").values()].some((r) => r.title && r.title.startsWith("Sim:") && r.status === "running")) { __sim.addRun(); await wait(800); }
+      if (![...col("agentRuns")].some(([k, r]) => k.startsWith("sim-run-") && r.status === "running")) { __sim.addRun(); await wait(800); }
       tab("plan"); await wait(600);
       const ta = document.querySelector("#steerList textarea");
       if (!ta) return;
@@ -161,7 +164,7 @@
       const t0 = now();
       for (let k = 0; k < 30; k++) {
         const id = "sim-task-" + t0 + "-" + k;
-        col("tasks").set(id, { text: "Task from an agent #" + (k + 1), tag: "map", lane: k % 3 ? "today" : "week", status: k % 3 ? "next" : "todo", done: false, doneAt: null, createdAt: t0 + k, order: t0 + k });
+        col("tasks").set(id, { text: "Task from an agent " + (k + 1), tag: "#map", lane: k % 3 ? "today" : "week", status: k % 3 ? "next" : "todo", done: false, doneAt: null, createdAt: t0 + k, order: t0 + k });
       }
       emit("tasks");
     }],
